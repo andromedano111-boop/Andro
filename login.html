@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANDRO | Log In</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    .login-shell {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        align-items: center;
+        min-height: calc(100vh - 200px);
+        padding: 60px 6%;
+        max-width: 1180px;
+        margin: 0 auto;
+    }
+
+    .login-hero { text-align: center; }
+
+    .login-orb {
+        width: 260px;
+        height: 260px;
+        margin: 0 auto 30px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #15052b 25%, #32006c 50%, transparent 70%);
+        border: 3px solid var(--violet);
+        box-shadow: 0 0 30px var(--violet), 0 0 100px rgba(143, 44, 255, .4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .login-orb::before {
+        content: "A";
+        font-size: 130px;
+        font-weight: 900;
+        text-shadow: 0 0 10px #fff, 0 0 30px #a72cff, 0 0 60px #7c00ff;
+    }
+
+    .login-hero p.lead { margin: 0 auto; }
+
+    .login-card {
+        width: 100%;
+        max-width: 460px;
+        margin: 0 auto;
+    }
+
+    .welcome { text-align: center; margin-bottom: 22px; }
+    .welcome h2 { font-size: 24px; }
+    .welcome p { color: var(--text-dim); margin-top: 8px; font-size: 13.5px; }
+
+    .social-buttons {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .social-btn {
+        height: 64px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(15, 15, 35, .8);
+        color: white;
+        cursor: pointer;
+        font-size: 12.5px;
+        transition: .2s;
+    }
+
+    .social-btn:hover {
+        transform: translateY(-2px);
+        border-color: var(--violet);
+        box-shadow: 0 0 15px rgba(157, 39, 255, .25);
+    }
+
+    .social-icon { display: block; font-size: 20px; font-weight: bold; margin-bottom: 4px; }
+    .google { color: #4285f4; }
+    .apple { color: white; }
+    .discord { color: #7289da; }
+
+    .or {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 22px 0;
+        color: #999;
+        font-size: 12.5px;
+    }
+
+    .or::before, .or::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #45455c;
+    }
+
+    .options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 4px 0 22px;
+        font-size: 13px;
+    }
+
+    .remember { display: flex; align-items: center; gap: 8px; color: var(--text-dim); }
+    .remember input { accent-color: var(--violet); width: 16px; height: 16px; }
+    .forgot { color: #c14cff; }
+    .forgot:hover { text-decoration: underline; }
+
+    .signup { text-align: center; margin-top: 22px; color: var(--text-dim); font-size: 13.5px; }
+    .signup a { color: #c33cff; font-weight: bold; margin-left: 5px; }
+    .signup a:hover { text-decoration: underline; }
+
+    .terms {
+        border-top: 1px solid #38384f;
+        margin-top: 24px;
+        padding-top: 18px;
+        text-align: center;
+        color: #777;
+        font-size: 12px;
+        line-height: 1.9;
+    }
+
+    .terms a { color: #b23cff; }
+
+    @media (max-width: 900px) {
+        .login-shell { grid-template-columns: 1fr; }
+        .login-hero { display: none; }
+    }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-mark">A</div>
+            <div class="nav-brand-name">ANDRO</div>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="work.html">Work</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Log In</a>
+            <a href="contact.html" class="nav-cta">Start a Project</a>
+        </nav>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<div class="login-shell">
+
+    <div class="login-hero reveal">
+        <div class="login-orb"></div>
+        <div class="eyebrow" style="justify-content:center;display:flex;">Client Access</div>
+        <h1 style="font-size:clamp(26px,4vw,38px);">Think <span class="accent">•</span> Create <span class="accent">•</span> Connect</h1>
+        <p class="lead">Log in to track project status, view invoices, and message directly about your build.</p>
+    </div>
+
+    <div class="login-card reveal">
+        <div class="card">
+
+            <div class="welcome">
+                <h2>Welcome Back 👋</h2>
+                <p>Log in to your ANDRO account to continue.</p>
+            </div>
+
+            <div class="social-buttons">
+                <button class="social-btn" type="button" onclick="socialLogin('Google')">
+                    <span class="social-icon google">G</span>Google
+                </button>
+                <button class="social-btn" type="button" onclick="socialLogin('Apple')">
+                    <span class="social-icon apple">●</span>Apple
+                </button>
+                <button class="social-btn" type="button" onclick="socialLogin('Discord')">
+                    <span class="social-icon discord">◉</span>Discord
+                </button>
+            </div>
+
+            <div class="or"><span>OR</span></div>
+
+            <form id="loginForm" novalidate>
+
+                <div class="input-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="you@example.com">
+                    <div class="field-error" id="loginEmailError"></div>
+                </div>
+
+                <div class="input-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password">
+                    <div class="field-error" id="loginPasswordError"></div>
+                </div>
+
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox" id="remember"> Remember me
+                    </label>
+                    <a href="#" class="forgot">Forgot password?</a>
+                </div>
+
+                <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;">Log In →</button>
+
+                <div class="form-message" id="loginMessage"></div>
+            </form>
+
+            <div class="signup">
+                Don't have an account?
+                <a href="contact.html">Start a Project →</a>
+            </div>
+
+            <div class="terms">
+                By logging in, you agree to ANDRO's
+                <br>
+                <a href="#">Terms of Service</a> &nbsp;|&nbsp; <a href="#">Privacy Policy</a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <div class="wrap">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="nav-brand">
+                    <div class="nav-mark">A</div>
+                    <div class="nav-brand-name">ANDRO</div>
+                </div>
+                <p>Freelance web development studio building fast, dark-themed sites and dashboards.</p>
+            </div>
+
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <h4>Site</h4>
+                    <a href="index.html">Home</a>
+                    <a href="services.html">Services</a>
+                    <a href="work.html">Work</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="login.html">Log In</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <a href="services.html">Frontend Development</a>
+                    <a href="services.html">Dashboard Design</a>
+                    <a href="services.html">Full-Stack Builds</a>
+                    <a href="services.html">API Integration</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">© 2026 ANDRO. All rights reserved.</div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+    function socialLogin(provider) {
+        const message = document.getElementById('loginMessage');
+        message.textContent = 'Connecting to ' + provider + '...';
+        message.className = 'form-message show success';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const email = document.getElementById('loginEmail');
+        const password = document.getElementById('loginPassword');
+        const emailError = document.getElementById('loginEmailError');
+        const passwordError = document.getElementById('loginPasswordError');
+        const message = document.getElementById('loginMessage');
+
+        let valid = true;
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email.value.trim())) {
+            emailError.textContent = 'Please enter a valid email address.';
+            email.style.borderColor = '#ff6c8f';
+            valid = false;
+        } else {
+            emailError.textContent = '';
+            email.style.borderColor = '#3d3e65';
+        }
+
+        if (password.value.trim().length === 0) {
+            passwordError.textContent = 'Please enter your password.';
+            password.style.borderColor = '#ff6c8f';
+            valid = false;
+        } else {
+            passwordError.textContent = '';
+            password.style.borderColor = '#3d3e65';
+        }
+
+        if (valid) {
+            message.textContent = 'Login submitted successfully.';
+            message.className = 'form-message show success';
+        } else {
+            message.textContent = 'Please fix the highlighted fields and try again.';
+            message.className = 'form-message show error';
+        }
+    });
+</script>
+</body>
+</html>

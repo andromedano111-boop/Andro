@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANDRO | Contact</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-inner">
+        <a href="index.html" class="nav-brand">
+            <div class="nav-mark">A</div>
+            <div class="nav-brand-name">ANDRO</div>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="work.html">Work</a>
+            <a href="about.html">About</a>
+            <a href="login.html">Log In</a>
+            <a href="contact.html" class="nav-cta">Start a Project</a>
+        </nav>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<section class="hero" style="padding-bottom:20px;">
+    <div class="wrap">
+        <div class="eyebrow">// Contact</div>
+        <h1>Let's talk about<br>your <span class="accent">project.</span></h1>
+        <p class="lead">Fill in a few details below — the more context, the faster the reply.</p>
+    </div>
+</section>
+
+<section style="padding-top:10px;">
+    <div class="wrap">
+        <div class="grid-2" style="align-items:start;">
+
+            <div class="card reveal">
+                <h3 style="margin-bottom:20px;">Project Details</h3>
+
+                <form id="contactForm" novalidate>
+
+                    <div class="input-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Your name">
+                        <div class="field-error" id="nameError"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="you@example.com">
+                        <div class="field-error" id="emailError"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="projectType">Project Type</label>
+                        <select id="projectType">
+                            <option value="">Select a service</option>
+                            <option value="frontend">Frontend Development</option>
+                            <option value="dashboard">Dashboard &amp; UI Design</option>
+                            <option value="fullstack">Full-Stack Build</option>
+                            <option value="api">API / Payment Integration</option>
+                            <option value="other">Something else</option>
+                        </select>
+                        <div class="field-error" id="projectTypeError"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="message">Project Details</label>
+                        <textarea id="message" rows="5" placeholder="What are you building?"></textarea>
+                        <div class="field-error" id="messageError"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send Message →</button>
+
+                    <div class="form-message" id="formMessage"></div>
+                </form>
+            </div>
+
+            <div>
+                <div class="card reveal" style="margin-bottom:22px;">
+                    <div class="card-icon">✉</div>
+                    <h3>Direct Contact</h3>
+                    <p>Prefer email? Reach out directly and expect a reply within a day.</p>
+                    <a href="mailto:andromedano111@gmail.com" class="card-link">andromedano111@gmail.com →</a>
+                </div>
+
+                <div class="card reveal" style="margin-bottom:22px;">
+                    <div class="card-icon">🌍</div>
+                    <h3>Based In</h3>
+                    <p>Ghana — available for local and remote/international projects, working async across time zones.</p>
+                </div>
+
+                <div class="card reveal">
+                    <div class="card-icon">⏱</div>
+                    <h3>Response Time</h3>
+                    <p>Most messages get a reply within 24 hours with next steps or a follow-up question.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="wrap">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div class="nav-brand">
+                    <div class="nav-mark">A</div>
+                    <div class="nav-brand-name">ANDRO</div>
+                </div>
+                <p>Freelance web development studio building fast, dark-themed sites and dashboards.</p>
+            </div>
+
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <h4>Site</h4>
+                    <a href="index.html">Home</a>
+                    <a href="services.html">Services</a>
+                    <a href="work.html">Work</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="login.html">Log In</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <a href="services.html">Frontend Development</a>
+                    <a href="services.html">Dashboard Design</a>
+                    <a href="services.html">Full-Stack Builds</a>
+                    <a href="services.html">API Integration</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">© 2026 ANDRO. All rights reserved.</div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
